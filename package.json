@@ -9,6 +9,9 @@
   "scripts": {
     "start": "node cd-run.js"
   },
+  "dependencies": {
+    "enquirer": "^2.4.1"
+  },
   "keywords": [
     "cli",
     "tui",
