@@ -1,0 +1,18 @@
+{
+  "name": "cd-run",
+  "version": "1.0.0",
+  "description": "Browse to a directory via TUI, then run a command there.",
+  "main": "cd-run.js",
+  "bin": {
+    "cd-run": "./cd-run.js"
+  },
+  "scripts": {
+    "start": "node cd-run.js"
+  },
+  "keywords": [
+    "cli",
+    "tui",
+    "directory-browser"
+  ],
+  "license": "MIT"
+}
