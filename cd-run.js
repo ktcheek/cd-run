@@ -1,5 +1,7 @@
+#!/usr/bin/env node
 'use strict';
 
+const { spawn } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 const { autocomplete } = require('enquirer');
@@ -55,4 +57,37 @@ async function browse(startDir = process.cwd()) {
   }
 }
 
+// ── Library exports ─────────────────────────────────────────────────────
 module.exports = { listSubdirs, browse };
+
+// ── CLI entry point (only runs when invoked directly) ────────────────────
+if (require.main === module) {
+  const rawArgs = process.argv.slice(2);
+  const dashIndex = rawArgs.indexOf('--');
+  const command = dashIndex === -1 ? rawArgs : rawArgs.slice(0, dashIndex);
+  const extraArgs = dashIndex === -1 ? [] : rawArgs.slice(dashIndex + 1);
+
+  if (command.length === 0) {
+    console.error('Usage: cd-run <command> [--] [additional args...]');
+    process.exit(1);
+  }
+
+  async function main() {
+    const dir = await browse();
+    console.clear();
+    console.log(`Running in: ${dir}\n`);
+
+    const child = spawn(command[0], [...command.slice(1), ...extraArgs], {
+      cwd: dir,
+      stdio: 'inherit',
+      shell: true,
+    });
+
+    child.on('close', code => process.exit(code || 0));
+  }
+
+  main().catch(err => {
+    console.error('Fatal:', err.message);
+    process.exit(1);
+  });
+}

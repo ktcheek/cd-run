@@ -15,23 +15,23 @@ npm install
 ## Usage
 
 ```bash
-node bin/cd-run.js <command> [--] [additional args...]
+node cd-run.js <command> [--] [additional args...]
 ```
 
 ### Examples
 
 ```bash
 # Pick dir, then ssh into remote machine and run codex
-node bin/cd-run.js ssh user@remotemachine -- codex --model opus
+node cd-run.js ssh user@remotemachine -- codex --model opus
 
 # Pick dir, then launch claude locally
-node bin/cd-run.js claude --model sonnet
+node cd-run.js claude --model sonnet
 
 # Pick dir, then run a local script
-node bin/cd-run.js ./scripts/deploy.sh --env=prod
+node cd-run.js ./scripts/deploy.sh --env=prod
 
 # Quick test — pick dir and list its contents
-node bin/cd-run.js ls -la
+node cd-run.js ls -la
 ```
 
 ## As a library
@@ -70,7 +70,7 @@ Current shells have no interactive "browse → confirm → execute." You either 
 
 ## Design
 
-- **Library + binary** — `lib/browser.js` exports reusable functions, `bin/cd-run.js` is the CLI entry point
+- **Single file** — `cd-run.js` exports functions AND runs as CLI (main guard pattern)
 - **One dependency** — enquirer for the TUI autocomplete widget
 - **No config** — whatever you type on the command line is what runs
 - **Starts at `~`** — home directory as the broadest starting point
