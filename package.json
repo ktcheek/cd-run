@@ -1,13 +1,13 @@
 {
   "name": "cd-run",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Browse to a directory via TUI, then run a command there.",
-  "main": "cd-run.js",
+  "main": "lib/browser.js",
   "bin": {
-    "cd-run": "./cd-run.js"
+    "cd-run": "./bin/cd-run.js"
   },
   "scripts": {
-    "start": "node cd-run.js"
+    "start": "node bin/cd-run.js"
   },
   "dependencies": {
     "enquirer": "^2.4.1"
