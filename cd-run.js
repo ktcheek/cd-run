@@ -4,7 +4,7 @@
 const { spawn } = require('child_process');
 const fs = require('fs');
 const path = require('path');
-const { select } = require('enquirer');
+const { autocomplete } = require('enquirer');
 
 // ── Args ────────────────────────────────────────────────────────────────
 const rawArgs = process.argv.slice(2);
@@ -31,7 +31,7 @@ function listSubdirs(dir) {
 
 /**
  * Browse directories starting at home. Returns the chosen path.
- * Uses enquirer select — same pattern as claude-local's selectDirectory().
+ * Uses enquirer autocomplete — type to filter, then Enter to confirm.
  */
 async function browse(startDir = process.cwd()) {
   let current = startDir;
@@ -50,9 +50,9 @@ async function browse(startDir = process.cwd()) {
     choices.push(...subdirs.map(d => ({ name: d, message: d })));
 
     try {
-      const pick = await select({
+      const pick = await autocomplete({
         name: 'dir',
-        message: 'Select a working directory (use up/down, Enter to confirm):',
+        message: 'Select a working directory (type to filter, up/down, Enter to confirm):',
         choices,
         initial: 0,
       });
