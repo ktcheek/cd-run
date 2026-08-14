@@ -80,7 +80,7 @@ if (require.main === module) {
     const child = spawn(command[0], [...command.slice(1), ...extraArgs], {
       cwd: dir,
       stdio: 'inherit',
-      shell: true,
+      shell: false,
     });
 
     child.on('close', code => process.exit(code || 0));
